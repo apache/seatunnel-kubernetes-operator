@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Start Minikube
-        run: minikube start --driver=docker
+        run: minikube start --driver=docker --kubernetes-version=v1.35.0
       - name: Run Chainsaw
         run: |
           archive="$RUNNER_TEMP/chainsaw.tar.gz"
