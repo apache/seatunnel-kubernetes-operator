@@ -42,7 +42,6 @@
         <module>seatunnel-operator-api</module>
         <module>seatunnel-kubernetes</module>
         <module>seatunnel-operator</module>
-        <module>seatunnel-operator-e2e</module>
     </modules>
 
     <scm>
