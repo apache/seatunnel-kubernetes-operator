@@ -30,4 +30,12 @@
     <artifactId>seatunnel-kubernetes</artifactId>
     <name>SeaTunnel Kubernetes</name>
     <description>SeaTunnel cluster deployment on Kubernetes.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.seatunnel</groupId>
+            <artifactId>seatunnel-operator-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
 </project>

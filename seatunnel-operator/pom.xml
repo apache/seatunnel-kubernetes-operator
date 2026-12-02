@@ -29,4 +29,17 @@
 
     <artifactId>seatunnel-operator</artifactId>
     <name>SeaTunnel Operator</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.apache.seatunnel</groupId>
+            <artifactId>seatunnel-operator-api</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.seatunnel</groupId>
+            <artifactId>seatunnel-kubernetes</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+    </dependencies>
 </project>
