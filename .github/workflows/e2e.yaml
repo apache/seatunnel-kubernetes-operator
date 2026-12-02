@@ -18,6 +18,10 @@
 name: E2E
 
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_call:
 
 permissions:
@@ -26,9 +30,20 @@ permissions:
 jobs:
   chainsaw:
     name: Chainsaw E2E
-    # Enable after checking out the repository, starting Minikube, and installing Chainsaw.
-    if: ${{ false }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Start Minikube
+        run: minikube start --driver=docker
       - name: Run Chainsaw
-        run: chainsaw test --test-dir e2e-tests
+        run: |
+          archive="$RUNNER_TEMP/chainsaw.tar.gz"
+          curl -fsSL --retry 3 -o "$archive" \
+            https://github.com/kyverno/chainsaw/releases/download/v0.2.15/chainsaw_linux_amd64.tar.gz
+          printf '%s  %s\n' '295d226c89f126c0a97775d364be149f47a810c8a3f9829ee410583d0c1abe3c' "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" chainsaw
+          "$RUNNER_TEMP/chainsaw" test --test-dir e2e-tests
