@@ -30,5 +30,5 @@ spec:
         app.kubernetes.io/name: foo
     spec:
       containers:
-        - name: nginx
-          image: nginx
+        - name: pause
+          image: registry.k8s.io/pause:3.10.1
