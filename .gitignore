@@ -1,1 +1,15 @@
+# Build output
 target/
+out/
+*.class
+
+# IDE
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Local files
+*.log
+.DS_Store
